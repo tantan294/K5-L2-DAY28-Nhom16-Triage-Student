@@ -68,18 +68,18 @@ Nhận xét theo sequence:
 - **Cách gộp sequence:** Cộng tử số và mẫu số của cả 5 sequence rồi mới chia (micro-average / pooled). Nếu lấy trung bình cộng recall 5 sequence (macro-average): v1 = `83,34%`, v2 = `79,69%` (chênh −3,65 điểm %, không đổi kết luận).
 - **Đối chiếu với `model_report.json`:** Số đo của nhóm khớp chính xác tuyệt đối đến từng đơn vị ở cả 4 chỉ số (gộp và từng sequence). Không có chênh lệch chưa giải thích được.
 
-### Kiểm tra độ nhạy theo ngưỡng IoU và biến thể đếm
+### Kiểm tra độ nhạy theo ngưỡng IoU và biến thể đếm *(đã đối chiếu khớp 100% với phép thử độc lập của P3 — Bùi Sỹ Tùng)*
 
-| Phép thử (gộp 5 seq) | Recall v1 (TP/GT) | Recall v2 (TP/GT) | Chênh Recall | Precision v1 → v2 | IDSW v1 → v2 | Frag v1 → v2 |
+| Phép thử (gộp 5 seq) | Recall v1 (TP/GT) | Recall v2 (TP/GT) | Chênh Recall | Precision v1 → v2 | IDSW v1 → v2 (tỉ lệ v2/v1) | Frag v1 → v2 |
 | --- | --- | --- | ---: | --- | --- | --- |
-| Mặc định (`--iou 0.3`) | 83,4% (5683/6816) | 79,8% (5438/6816) | −3,6 điểm % | 96,8% → 95,9% | 49 → 94 (+45) | 207 → 225 (+18) |
-| Nới lỏng (`--iou 0.2`) | 83,6% (5695/6816) | 80,0% (5450/6816) | −3,6 điểm % | 97,0% → 96,1% | 50 → 95 (+45) | 207 → 225 (+18) |
-| Siết chặt (`--iou 0.5`) | 82,1% (5598/6816) | 78,6% (5359/6816) | −3,5 điểm % | 95,4% → 94,5% | 48 → 92 (+44) | 221 → 233 (+12) |
-| Rất chặt (`--iou 0.7`) | 70,3% (4792/6816) | 66,2% (4509/6816) | −4,2 điểm % | 81,7% → 79,5% | 47 → 87 (+40) | 345 → 329 (−16) |
-| Đếm IDSW liền kề (`--consecutive-idsw`, IoU 0,3) | 83,4% (5683/6816) | 79,8% (5438/6816) | −3,6 điểm % | 96,8% → 95,9% | 27 → 51 (+24) | 207 → 225 (+18) |
+| Mặc định (`--iou 0.3`) | 83,4% (5683/6816) | 79,8% (5438/6816) | −3,6 điểm % | 96,8% → 95,9% | 49 → 94 (+45; **1,9 lần**) | 207 → 225 (+18) |
+| Nới lỏng (`--iou 0.2`) | 83,6% (5695/6816) | 80,0% (5450/6816) | −3,6 điểm % | 97,0% → 96,1% | 50 → 95 (+45; **1,9 lần**) | 207 → 225 (+18) |
+| Siết chặt (`--iou 0.5`) | 82,1% (5598/6816) | 78,6% (5359/6816) | −3,5 điểm % | 95,4% → 94,5% | 48 → 92 (+44; **1,9 lần**) | 221 → 233 (+12) |
+| Rất chặt (`--iou 0.7`) | 70,3% (4792/6816) | 66,2% (4509/6816) | −4,2 điểm % | 81,7% → 79,5% | 47 → 87 (+40; **1,9 lần**) | 345 → 329 (−16) |
+| Đếm IDSW liền kề (`--consecutive-idsw`, IoU 0,3) | 83,4% (5683/6816) | 79,8% (5438/6816) | −3,6 điểm % | 96,8% → 95,9% | 27 → 51 (+24; **1,9 lần**) | 207 → 225 (+18) |
 | Yêu cầu đúng cả class (IoU 0,3) | 82,8% (5642/6816) | 78,6% (5357/6816) | −4,2 điểm % | — | — | — |
 
 **Kết luận về độ nhạy:**
-1. Mức suy giảm Recall của v2 so với v1 ổn định quanh **−3,5 đến −4,2 điểm %** trên mọi ngưỡng IoU từ `0,2` đến `0,7`, và IDSW luôn tăng gần gấp đôi (+40 đến +45 lần). Xu hướng suy giảm của v2 **không phải do chọn ngưỡng IoU**.
-2. Khi bật `--consecutive-idsw`, IDSW giảm từ 49 → 27 (v1) và 94 → 51 (v2), cho thấy gần một nửa số lần đổi ID (22/49 ở v1; 43/94 ở v2) xảy ra sau khi track bị đứt khớp ≥ 1 frame; tuy nhiên ngay cả khi chỉ đếm trên frame liền kề, v2 vẫn tăng gần gấp đôi (+24).
+1. Đổi ngưỡng từ `0,3` lên `0,5` làm recall giảm `1,2–1,3 điểm %` ở cả hai bản; mức suy giảm Recall của v2 so với v1 vẫn ổn định quanh **−3,5 đến −4,2 điểm %** trên mọi ngưỡng IoU (`0,2` đến `0,7`). Xu hướng suy giảm của v2 **không phụ thuộc vào ngưỡng IoU**.
+2. Khi bật `--consecutive-idsw`, Recall và Precision không đổi; IDSW giảm gần một nửa ở cả hai bản (`49 → 27` ở v1; `94 → 51` ở v2 — cho thấy `22/49` ở v1 và `43/94` ở v2 xảy ra sau khi đứt khớp ≥ 1 frame), nhưng tỉ lệ **IDSW v2 / v1 giữ nguyên ở mức 1,9 lần** trên mọi cấu hình.
 3. Khi kiểm tra thêm điều kiện khớp đúng class, khoảng cách suy giảm nới rộng từ −3,6 lên **−4,2 điểm %** (số cặp khớp bị lệch class tăng từ 41 ở v1 lên 81 ở v2).

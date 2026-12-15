@@ -17,12 +17,12 @@ Giao thức đo: BEV IoU ≥ 0,3, khớp tham lam không xét class, gộp 5 seq
 | | Class 3 | Xe buýt / tải lớn (12,0 × 2,9 × 3,2 m) | 80,6% (125/155) | 80,6% (125/155) | 0,0 điểm % | Không đổi |
 | | Class 4 | Xe hai bánh (2,3 × 0,8 × 1,4 m) | 83,9% (1107/1320) | 82,8% (1093/1320) | −1,1 điểm % | Giảm nhẹ (−14 TP) |
 | | **Class 5** | Người đi bộ / vật nhỏ (0,8 × 0,8 × 1,7 m) | **84,5% (441/522)** | **44,3% (231/522)** | **−40,2 điểm %** | **Lát làm đảo ngược kết luận:** chiếm **210/245 TP** (85,7%) tổng suy giảm của v2 |
-| **Số điểm LiDAR (`support.csv`, `src=label`)** | 0 điểm | `n_points == 0` trong hộp nhãn | 7,1% (46/649) | 6,9% (45/649) | −0,2 điểm % | Cực thấp ở cả hai bản (nhãn không có điểm hoặc che khuất hoàn toàn) |
-| | 1–7 điểm | `1 ≤ n_points < 8` | 11,3% (27/239) | 10,9% (26/239) | −0,4 điểm % | Cực thấp ở cả hai bản (điểm quá thưa — SNS) |
-| | **< 8 điểm (gộp)** | `n_points < 8` | **8,2% (73/888)** | **8,0% (71/888)** | **−0,2 điểm %** | Lỗi nền chung ở cả hai bản, không phải nguyên nhân v2 tụt so với v1 |
-| | 8–19 điểm | `8 ≤ n_points < 20` | 93,8% (1010/1077) | 91,5% (985/1077) | −2,3 điểm % | Cao ở v1, giảm vừa ở v2 |
-| | 20–49 điểm | `20 ≤ n_points < 50` | 91,5% (1353/1479) | 85,3% (1262/1479) | −6,2 điểm % | Giảm mạnh dù có đủ điểm LiDAR |
-| | ≥ 50 điểm | `n_points ≥ 50` | 96,3% (3247/3372) | 92,5% (3120/3372) | −3,8 điểm % | Giảm −127 TP ngay trên các vật rất rõ điểm |
+| **Số điểm LiDAR (`support.csv`, `src=label`, đối chiếu P3 — Tùng)** | **< 8 điểm (mốc mẫu)** | `n_points < 8` (gồm 0 điểm: 46/649 vs 45/649) | **8,2% (73/888)** | **8,0% (71/888)** | **−0,2 điểm %** | Cực thấp ở cả hai bản (nhãn không có điểm hoặc che khuất/xa) |
+| | 0–9 điểm | `0 ≤ n_points ≤ 9` | 22,3% (238/1068) | 21,9% (234/1068) | −0,4 điểm % | Chiếm 73% tổng miss v1 (830/1133) và 61% của v2 (834/1378), nhưng chỉ lệch 4 TP giữa hai bản |
+| | 10–29 điểm | `10 ≤ n_points ≤ 29` | 92,9% (1472/1584) | 89,2% (1413/1584) | −3,7 điểm % | Giảm −59 TP dù có đủ điểm |
+| | **30–99 điểm** | `30 ≤ n_points ≤ 99` | **93,2% (1615/1732)** | **86,1% (1492/1732)** | **−7,1 điểm %** | **Giảm mạnh nhất theo số điểm:** chiếm **123/245 TP (50%)** tổng suy giảm của v2 |
+| | 100–299 điểm | `100 ≤ n_points ≤ 299` | 96,3% (987/1025) | 92,1% (944/1025) | −4,2 điểm % | Giảm −43 TP ngay trên vật rất nhiều điểm |
+| | ≥ 300 điểm | `n_points ≥ 300` | 97,4% (1371/1407) | 96,3% (1355/1407) | −1,1 điểm % | Cao và gần như ổn định ở cả hai bản (−16 TP) |
 | **Vị trí trong sequence** | Đầu (f0–19) | Frame 0 đến 19 | 88,0% (2427/2758) | 83,8% (2310/2758) | −4,2 điểm % | v2 giảm mạnh ngay từ đầu sequence |
 | | Giữa (f20–39) | Frame 20 đến 39 | 83,2% (1808/2174) | 79,2% (1722/2174) | −4,0 điểm % | Giảm tương đương đoạn đầu |
 | | Cuối (f40–59) | Frame 40 đến 59 | 76,9% (1448/1884) | 74,6% (1406/1884) | −2,2 điểm % | Thấp ở cả hai bản do tỉ lệ hộp `< 8 điểm` cao hơn |
@@ -68,11 +68,11 @@ Các cụm lỗi đồng thời trên nhiều track trong cùng các frame:
 
 - **Lát làm thay đổi hoàn toàn kết luận chung là `Class 5`:** Recall giảm **−40,2 điểm %** từ `84,5% (441/522)` xuống `44,3% (231/522)`, xảy ra nhất quán trên **cả 5 sequence** (`seq_01`: −48,3 pp; `seq_02`: −47,2 pp; `seq_04`: −42,5 pp; `seq_03`: −38,3 pp; `seq_05`: −19,8 pp). Riêng Class 5 chiếm **210 / 245 TP bị mất (85,7%)** của toàn bộ dữ liệu.
 - Đặc biệt trên lát **`Class 5 & ≥ 20 điểm LiDAR`**, v1 đạt `95,2% (300/315)` nhưng v2 chỉ còn `35,2% (111/315)` (**−60,0 điểm %**). Điều này phản bác trực tiếp lập luận "nhãn sai gây giảm recall v2" của đội mô hình: trên cùng tập nhãn và cùng các hộp có ≥ 20 điểm LiDAR rõ ràng, v1 phát hiện tốt còn v2 bỏ sót nghiêm trọng.
-- Theo khoảng cách và mật độ điểm, mức giảm v1 → v2 tập trung ở **10–20 m (−8,4 điểm %)**, **20–30 m (−5,7 điểm %)** và **20–49 điểm LiDAR (−6,2 điểm %)** — đây chính là vùng có mật độ Class 5 cao và đủ điểm.
+- Theo khoảng cách và mật độ điểm, mức giảm v1 → v2 tập trung ở **10–20 m (−8,4 điểm %)**, **20–30 m (−5,7 điểm %)** và nhóm đủ điểm LiDAR **30–99 điểm (−7,1 điểm %, chiếm 123/245 = 50% tổng số TP bị mất)**, **100–299 điểm (−4,2 điểm %, 43 TP)**, **10–29 điểm (−3,7 điểm %, 59 TP)** — đây chính là vùng có mật độ Class 5 cao và rất rõ điểm, khó quy cho cảm biến.
 - Ngược lại, **Class 1, 2, 3, 4** hầu như không thay đổi (`0,0` đến `−1,1 điểm %`), nên tuyên bố "v2 ổn định hơn ở xe lớn" cũng không thấy phản ánh qua recall của Class 2 (`91,0% → 91,0%`) và Class 3 (`80,6% → 80,6%`).
 
 ## 4. Lát nào có recall thấp ở cả hai bản (khả năng không phải do mô hình v2)?
 
-1. **Hộp nhãn có `< 8 điểm LiDAR` (`8,2%` ở v1 vs `8,0%` ở v2; `73/888` vs `71/888`):** đặc biệt nhóm **0 điểm LiDAR** chỉ đạt `7,1% (46/649)` và `6,9% (45/649)`. Cả hai bản cùng không thể phát hiện vật gần như không có điểm phản xạ — đây là dấu hiệu lỗi cảm biến/che khuất (`SNS`) hoặc nhãn dự đoán/ngoại suy không có điểm (`LBL`), không phải do hồi quy của v2.
+1. **Hộp nhãn rất thưa điểm LiDAR — `< 8 điểm` (`8,2%` vs `8,0%`; `73/888` vs `71/888`) và `0–9 điểm` (`22,3%` vs `21,9%`; `238/1068` vs `234/1068`):** Riêng nhóm 0 điểm chỉ đạt `7,1% (46/649)` và `6,9% (45/649)`. Lát `0–9 điểm` chiếm tới **73% tổng lượt miss của v1 (830/1133)** và **61% của v2 (834/1378)** nhưng chỉ lệch 4 TP giữa hai bản — đây là lỗi nền chung do cảm biến/che khuất (`SNS`) hoặc hộp nhãn không có điểm ủng hộ (`LBL`), không giải thích việc v2 kém v1.
 2. **Khoảng cách `≥ 50 m` (`74,5%` vs `74,4%`, `1085/1456` vs `1083/1456`)** và **lát kết hợp `Xa ≥ 30 m & < 8 điểm` (`8,8%` ở cả hai bản, `53/599`):** phản ánh giới hạn mật độ tia LiDAR ở tầm xa (`SNS`).
 3. **Đoạn ngay sau khoảng đứt `f21` của `sequence_03` (`f22–f26`)** và **đoạn cuối sequence (`f40–59`: `76,9%` vs `74,6%`):** lỗi xảy ra đồng loạt và giống hệt nhau giữa v1 và v2 (như `f22` miss `33/35` kèm FP `34–38`), nghiêng mạnh về lỗi quy trình (`PRC`) hoặc mất điểm cảm biến (`SNS`) hơn là khác biệt giữa v1 và v2.
