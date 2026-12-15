@@ -5,11 +5,11 @@
 
 | Họ và tên | MSSV | Vai trò | Phần việc |
 | --- | --- | --- | --- |
-| Bùi Thanh Tân | (điền) | Trưởng nhóm · P5 Điều phối | `TEAM.md`; giữ giờ; script cắt lát, lát vị trí trong sequence và khoảng đứt; episode 33–40; commit, tag `fixes-d28` và `nop-d28`; slide 1 |
+| Bùi Thanh Tân | 2A202603304 | Trưởng nhóm · P5 Điều phối | `TEAM.md`; giữ giờ; script cắt lát, lát vị trí trong sequence và khoảng đứt; episode 33–40; commit, tag `fixes-d28` và `nop-d28`; slide 1 |
 | Trịnh Đức Hưng | 2A202603177 | P1 Trưởng đánh giá | `metrics_repro.md`, `slices.md`; lát khoảng cách và class; episode 1–8; recall có trọng số theo class; slide 2 |
 | Nguyễn Khải Hưng | 2A202603316 | P2 Trưởng phân loại | `triage.json`, `sample40.json`; tiêu chí gán mã; episode 9–16; gộp bài và xử lý xung đột; slide 4 |
 | Bùi Sỹ Tùng | 2A202603323 | P3 Trưởng sửa nhãn | `fixes.csv`; thử `--iou`, `--consecutive-idsw`; lát số điểm LiDAR; episode 17–24; căn cứ sửa nhãn; slide 3 |
-| Dường Trí Dũng | 2A202603341 | P4 Trưởng báo cáo | `group_report.md`, `decision.md`, `present.pdf`; episode 25–32; slide 5 |
+| Dương Trí Dũng | 2A202603341 | P4 Trưởng báo cáo | `group_report.md`, `decision.md`, `present.pdf`; episode 25–32; slide 5 |
 
 Số episode là thứ tự trong danh sách mẫu 40. Soát chéo mỗi người ít nhất 5 episode: P1 soát P2, P2 soát P3, P3 soát P4, P4 soát P5, P5 soát P1.
 
