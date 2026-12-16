@@ -35,14 +35,17 @@ Ghi số thứ tự thao tác trong `fixes.csv`, lý do và phép đo LiDAR đã
 
 ## Recall có trọng số theo class
 
-Ghi trọng số dương của từng class nhãn và lý do chọn. Dùng cùng bộ trọng số cho v1 và v2.
+**Bộ trọng số và lý do chọn** *(chọn theo mức độ rủi ro an toàn giao thông, dùng chung cho cả v1 và v2 với cùng giao thức khớp BEV IoU ≥ 0,3, không xét class)*:
+- **Class 4** (xe hai bánh, 1320 hộp) = **2** và **Class 5** (người đi bộ / vật nhỏ, 522 hộp) = **2**: nhóm người tham gia giao thông dễ bị tổn thương (VRU), kích thước nhỏ và hậu quả va chạm nghiêm trọng nhất nếu mô hình bỏ sót.
+- **Class 1** (ô tô con, 4597 hộp) = **1**, **Class 2** (xe van/tải nhỏ, 222 hộp) = **1**, **Class 3** (xe buýt/tải lớn, 155 hộp) = **1**: nhóm xe cơ giới bốn bánh trở lên, lấy làm mốc trọng số cơ bản.
 
-| Phiên bản | Tổng trọng số hộp nhãn đã khớp | Tổng trọng số mọi hộp nhãn | Recall có trọng số |
-| --- | --- | --- | --- |
-| v1 | (chờ Đức Hưng) | (chờ Đức Hưng) | (chờ Đức Hưng) |
-| v2 | (chờ Đức Hưng) | (chờ Đức Hưng) | (chờ Đức Hưng) |
+| Phiên bản | Tổng trọng số hộp nhãn đã khớp | Tổng trọng số mọi hộp nhãn | Recall có trọng số | Recall thường (TP / GT) |
+| --- | ---: | ---: | ---: | ---: |
+| v1 | 7231 | 8658 | **83,52%** (83,5%) | 83,38% (5683/6816) |
+| v2 | 6762 | 8658 | **78,10%** (78,1%) | 79,78% (5438/6816) |
+| **Chênh (v2 − v1)** | **−469** | **0** | **−5,42 điểm %** | **−3,59 điểm %** |
 
-So với recall thường, mức chênh lệch v1 → v2 thay đổi thế nào? Báo IDSW riêng theo số lần đổi ID: v1 = 49, v2 = 94 (gộp 5 sequence).
+So với recall thường, khi gắn trọng số an toàn cho nhóm VRU (Class 4–5), mức suy giảm từ v1 sang v2 **nới rộng mạnh từ −3,59 điểm % lên −5,42 điểm %** (do 210/245 TP bị mất nằm ở Class 5 có trọng số 2; recall thường làm nhẹ đi rủi ro vì Class 1 chiếm 67,4% mẫu số). **Báo IDSW riêng theo số lần đổi ID:** v1 = **49** lần → v2 = **94** lần (**+45** lần, tăng **1,9 lần**; với `--consecutive-idsw`: 27 → 51, vẫn **1,9 lần**).
 
 ## Quyết định: Hold cho mô hình v2; Rework cho nhãn sequence_03 (chờ xác nhận) — điều kiện: chỉ chuyển Rework cho v2 khi phần lỗi do mô hình được xác nhận bằng so cùng hộp
 
